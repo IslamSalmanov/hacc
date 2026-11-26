@@ -29,8 +29,8 @@
     "captain_name": "Сальманов Ислам Илзатович",
     "role_label": "Единый контакт капитана команды",
     "email": "salmanovislam70@gmail.com",
-    "telegram": "https://vk.ru/id516597140",
-    "repository_url": "https://gitverse.ru/IslamS/Hacaton.git",
+    "VK": "https://vk.ru/id516597140",
+    "repository_url": "https://gitverse.ru/IslamS/Hacaton",
     "repository_label": "Репозиторий команды T2 на GitVerse"
   },
   "members": [
@@ -81,7 +81,7 @@
       "is_captain": false,
       "role": "Fullstack & Data Integration Developer",
       "filter_category": "backend",
-      "group": "ТОП-ИТ-26 861-ТОП863)",
+      "group": "ТОП-ИТ-26 (861-ТОП863)",
       "avatar": "/static/img/avatar-polonyankin.png",
       "skills": [
         "Python",

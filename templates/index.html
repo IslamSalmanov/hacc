@@ -296,6 +296,16 @@
                   <button type="button" class="copy-btn" data-copy-text="{{ team.contact.email }}">Копировать</button>
                 </div>
               </li>
+              {% if team.contact.VK %}
+              <li>
+                <span class="contact-label">ВКонтакте (VK):</span>
+                <div class="contact-copy-row">
+                  <a href="{{ team.contact.VK }}" target="_blank" rel="noopener noreferrer" class="contact-value repo-link">{{ team.contact.VK }} ↗</a>
+                  <button type="button" class="copy-btn" data-copy-text="{{ team.contact.VK }}">Копировать</button>
+                </div>
+              </li>
+              {% endif %}
+              {% if team.contact.telegram %}
               <li>
                 <span class="contact-label">Telegram:</span>
                 <div class="contact-copy-row">
@@ -303,6 +313,7 @@
                   <button type="button" class="copy-btn" data-copy-text="{{ team.contact.telegram }}">Копировать</button>
                 </div>
               </li>
+              {% endif %}
               <li>
                 <span class="contact-label">Исходный код:</span>
                 <a href="{{ team.contact.repository_url }}" target="_blank" rel="noopener noreferrer" class="contact-value repo-link">
@@ -323,7 +334,7 @@
 
             <div class="form-group">
               <label for="senderContact">Контакт для ответа (Email или Telegram)</label>
-              <input type="text" id="senderContact" name="sender_contact" placeholder="expert@example.ru или @username" required minlength="3">
+              <input type="text" id="senderContact" name="sender_contact" placeholder="expert@mail.ru или vk.ru/username" required minlength="3">
             </div>
 
             <div class="form-group">

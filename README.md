@@ -65,7 +65,7 @@
 ### Пошаговый запуск на чистой машине (Linux / macOS)
 
 ```bash
-git clone <URL_ВАШЕГО_РЕПОЗИТОРИЯ_GITVERSE>
+git clone https://gitverse.ru/IslamS/Hacaton.git
 cd team-t2-volga-top-2026
 python3 -m venv .venv
 source .venv/bin/activate
@@ -77,7 +77,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 ### Пошаговый запуск на чистой машине (Windows PowerShell)
 
 ```powershell
-git clone <URL_ВАШЕГО_РЕПОЗИТОРИЯ_GITVERSE>
+git clone https://gitverse.ru/IslamS/Hacaton.git
 cd team-t2-volga-top-2026
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -112,7 +112,7 @@ team-t2-volga-top-2026/
 │   │   └── app.js           # Фильтры, модальные окна, тема, отправка формы
 │   └── img/
 │       ├── team-t2-logo.jpg # Официальный логотип команды T2
-│       └── avatar-*.svg     # Векторные аватары участников команды
+│       └── avatar-*.{png,svg} # Аватары участников команды
 ├── deploy/
 │   └── nginx-t2.conf        # Конфигурация Nginx с переадресацией HTTP -> HTTPS
 ├── docs/

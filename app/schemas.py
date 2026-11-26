@@ -1,6 +1,6 @@
 """Pydantic-схемы для валидации структурированных данных команды T2 и API-запросов."""
 
-from typing import List, Literal
+from typing import List, Literal, Optional
 from pydantic import BaseModel, Field
 
 
@@ -13,7 +13,8 @@ class ContactInfo(BaseModel):
     captain_name: str
     role_label: str
     email: str
-    telegram: str
+    VK: Optional[str] = None
+    telegram: Optional[str] = None
     repository_url: str
     repository_label: str
 
