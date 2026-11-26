@@ -1,0 +1,138 @@
+{
+  "team_name": "T2",
+  "team_full_name": "TEAM T2",
+  "motto": "Точность архитектуры. Скорость реализации. Командный результат.",
+  "hackathon": "Всероссийский хакатон «Волга.ТОП 2026»",
+  "university": "ФГБОУ ВО «Поволжский государственный университет телекоммуникаций и информатики» (ПГУТИ)",
+  "city": "Самара",
+  "year": 2026,
+  "logo_path": "/static/img/team-t2-logo.jpg",
+  "about": [
+    "Мы — студенческая команда T2, объединяющая пять разработчиков образовательной программы проекта «ТОП ИТ». В нашей команде сбалансированы компетенции backend-архитектуры, современного адаптивного фронтенда, проектирования API, DevOps-автоматизации и системного тестирования.",
+    "Мы участвуем во Всероссийском хакатоне «Волга.ТОП 2026», чтобы в условиях сжатых сроков превращать сложные инженерные задачи в устойчивые, воспроизводимые и понятные пользователям цифровые продукты."
+  ],
+  "principles": [
+    {
+      "title": "Чистая архитектура",
+      "description": "Отделяем данные от представления, проектируем прозрачные REST API и строгую валидацию входных структур."
+    },
+    {
+      "title": "Воспроизводимость",
+      "description": "Каждый сервис команды упакован в Docker и запускается одной командой на любой целевой среде."
+    },
+    {
+      "title": "Командная синергия",
+      "description": "Четкое распределение зон ответственности, ревью кода и осмысленная история коммитов каждого участника."
+    }
+  ],
+  "contact": {
+    "captain_name": "Сальманов Ислам Илзатович",
+    "role_label": "Единый контакт капитана команды",
+    "email": "salmanovislam70@gmail.com",
+    "VK": "https://vk.ru/id516597140",
+    "repository_url": "https://gitverse.ru/IslamS/Hacaton.git",
+    "repository_label": "Репозиторий команды T2 на GitVerse"
+  },
+  "members": [
+    {
+      "id": "salmanov",
+      "full_name": "Сальманов Ислам Илзатович",
+      "short_name": "Сальманов И. И.",
+      "is_captain": true,
+      "role": "Капитан команды · Backend & Architecture Lead",
+      "filter_category": "backend",
+      "group": "ТОП-ИТ-26 (861-ТОП863)",
+      "avatar": "/static/img/avatar-salmanov.png",
+      "skills": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "System Design",
+        "Git"
+      ],
+      "contact_label": "Капитан команды · Связаться",
+      "bio": "Координирует работу команды, отвечает за общую архитектуру приложения, проектирование REST API, валидацию схем данных и интеграцию модулей.",
+      "contribution": "Проектирование архитектуры приложения, разработка backend-сервера на FastAPI, Pydantic-схем, REST API эндпоинтов и координация репозитория."
+    },
+    {
+      "id": "ibatullin",
+      "full_name": "Ибатуллин Амир Рамилевич",
+      "short_name": "Ибатуллин А. Р.",
+      "is_captain": false,
+      "role": "Frontend & UI Developer",
+      "filter_category": "frontend",
+      "group": "ТОП-ИТ-26 (861-ТОП243)",
+      "avatar": "/static/img/avatar-ibatullin.svg",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "JavaScript ES6+",
+        "Responsive UI",
+        "Jinja2"
+      ],
+      "contact_label": "Через контакт капитана",
+      "bio": "Разрабатывает клиентскую часть интерфейса, отвечает за семантическую верстку, адаптивность под экраны от 360 px до 1440 px и визуальную стилистику.",
+      "contribution": "Создание шаблона index.html, адаптивной сетки CSS с поддержкой светлой и темной тем, интеграция фирменного логотипа T2."
+    },
+    {
+      "id": "polonyankin",
+      "full_name": "Полонянкин Владимир Евгеньевич",
+      "short_name": "Полонянкин В. Е.",
+      "is_captain": false,
+      "role": "Fullstack & Data Integration Developer",
+      "filter_category": "backend",
+      "group": "ТОП-ИТ-26 861-ТОП863)",
+      "avatar": "/static/img/avatar-polonyankin.png",
+      "skills": [
+        "Python",
+        "JSON / REST",
+        "JavaScript Fetch API",
+        "SQL",
+        "GitVerse"
+      ],
+      "contact_label": "Через контакт капитана",
+      "bio": "Реализует слой хранения структурированных данных, клиентскую интерактивность, фильтрацию карточек и асинхронную обработку формы обратной связи.",
+      "contribution": "Проектирование JSON-структур данных (team, skills, projects), реализация интерактивных фильтров, модальных окон и fetch-запросов в app.js."
+    },
+    {
+      "id": "dudyrev",
+      "full_name": "Дудырев Павел Станиславович",
+      "short_name": "Дудырев П. С.",
+      "is_captain": false,
+      "role": "DevOps & Infrastructure Engineer",
+      "filter_category": "devops",
+      "group": "ТОП-ИТ-26 (861-ТОП863)",
+      "avatar": "/static/img/avatar-dudyrev.png",
+      "skills": [
+        "Docker",
+        "Docker Compose",
+        "Nginx",
+        "Linux",
+        "HTTPS / TLS"
+      ],
+      "contact_label": "Через контакт капитана",
+      "bio": "Отвечает за контейнеризацию решения, воспроизводимость сборки в чистом окружении, настройку reverse-proxy и развертывание в облачной инфраструктуре.",
+      "contribution": "Подготовка Dockerfile, .dockerignore, docker-compose.yml, конфигурации Nginx с HTTPS и проверка запуска в изолированной среде."
+    },
+    {
+      "id": "zadorkin",
+      "full_name": "Задоркин Егор Артемович",
+      "short_name": "Задоркин Е. А.",
+      "is_captain": false,
+      "role": "QA Engineer & Technical Writer",
+      "filter_category": "devops",
+      "group": "ТОП-ИТ-26 (861-ТОП863)",
+      "avatar": "/static/img/avatar-zadorkin.png",
+      "skills": [
+        "QA Testing",
+        "UI/UX Audit",
+        "Technical Docs",
+        "Markdown",
+        "API Testing"
+      ],
+      "contact_label": "Через контакт капитана",
+      "bio": "Проводит функциональное и кросс-браузерное тестирование на разрешениях 360, 768 и 1440 px, проверяет API и формирует техническую документацию проекта.",
+      "contribution": "Тестирование адаптивности и интерактивных сценариев, верификация API-ответов, оформление README.md и подготовка материалов демонстрации."
+    }
+  ]
+}

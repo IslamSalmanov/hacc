@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Официальный сайт-визитка команды {{ team.team_name }} для участия во Всероссийском хакатоне «Волга.ТОП 2026».">
+  <title>Команда {{ team.team_name }} — {{ team.hackathon }}</title>
+  <link rel="icon" type="image/jpeg" href="{{ team.logo_path }}">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <!-- Шапка сайта: логотип, название, девиз, навигационное меню -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="На главную — Команда {{ team.team_name }}">
+        <img src="{{ team.logo_path }}" alt="Логотип команды {{ team.team_name }}" class="brand-logo" width="46" height="46">
+        <div class="brand-text">
+          <span class="brand-title">Команда {{ team.team_name }}</span>
+          <span class="brand-subtitle">Волга.ТОП 2026</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link">О команде</a></li>
+          <li><a href="#team" class="nav-link">Участники</a></li>
+          <li><a href="#skills" class="nav-link">Навыки</a></li>
+          <li><a href="#projects" class="nav-link">Проекты</a></li>
+          <li><a href="#contacts" class="nav-link">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить цветовую тему" title="Сменить тему оформления">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">Тема</span>
+        </button>
+        <button type="button" class="burger-btn" id="burgerBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Первый экран (Hero) с логотипом и девизом команды -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="event-badge">
+            <span class="badge-dot"></span>
+            <span>{{ team.hackathon }} · {{ team.city }} {{ team.year }}</span>
+          </div>
+          <h1 class="hero-title">Команда <span class="accent-mark">{{ team.team_name }}</span></h1>
+          <p class="hero-motto">{{ team.motto }}</p>
+          <p class="hero-lead">
+            Пять студентов образовательной программы проекта «ТОП ИТ». Создаем воспроизводимые веб-сервисы с чистой архитектурой, продуманным интерфейсом и надежной инфраструктурой.
+          </p>
+          <div class="hero-cta">
+            <a href="#team" class="btn btn-primary">Состав команды ({{ team.members | length }})</a>
+            <a href="#projects" class="btn btn-secondary">Проекты и идеи</a>
+          </div>
+          <dl class="hero-stats">
+            <div class="stat-item">
+              <dt>Участников</dt>
+              <dd>{{ team.members | length }} студентов</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Стек решения</dt>
+              <dd>FastAPI · JS · Docker</dd>
+            </div>
+            <div class="stat-item">
+              <dt>Локация</dt>
+              <dd>{{ team.city }}, ПГУТИ</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-emblem-card">
+          <div class="emblem-frame">
+            <img src="{{ team.logo_path }}" alt="Официальная эмблема команды {{ team.team_full_name }}" class="hero-logo-img" width="280" height="284">
+          </div>
+          <div class="emblem-caption">
+            <span class="emblem-code">TEAM T2 // EST. 2026</span>
+            <span class="emblem-note">Отборочный этап · Веб-разработка</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 1: О команде -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">01 / Кто мы</span>
+          <h2 class="section-title">О команде {{ team.team_name }}</h2>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-story card">
+            {% for paragraph in team.about %}
+            <p class="about-text">{{ paragraph }}</p>
+            {% endfor %}
+            <div class="about-uni">
+              <strong>Образовательная база:</strong> {{ team.university }}
+            </div>
+          </div>
+
+          <div class="principles-grid">
+            {% for item in team.principles %}
+            <article class="card principle-card">
+              <span class="principle-index">0{{ loop.index }}</span>
+              <h3 class="principle-title">{{ item.title }}</h3>
+              <p class="principle-desc">{{ item.description }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 2: Участники команды (данные из data/team.json) -->
+    <section class="section section-alt" id="team">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">02 / Состав команды</span>
+            <h2 class="section-title">Участники команды</h2>
+          </div>
+
+          <!-- Интерактивный фильтр участников по специализации -->
+          <div class="filter-bar" role="group" aria-label="Фильтр участников по специализации">
+            <button type="button" class="filter-btn active" data-member-filter="all">Все (5)</button>
+            <button type="button" class="filter-btn" data-member-filter="backend">Backend и данные</button>
+            <button type="button" class="filter-btn" data-member-filter="frontend">Frontend и UI</button>
+            <button type="button" class="filter-btn" data-member-filter="devops">DevOps и QA</button>
+          </div>
+        </div>
+
+        <div class="members-grid" id="membersGrid">
+          {% for member in team.members %}
+          <article class="card member-card {% if member.is_captain %}member-card-captain{% endif %}" data-category="{{ member.filter_category }}">
+            <div class="member-top">
+              <img src="{{ member.avatar }}" alt="Аватар участника {{ member.full_name }}" class="member-avatar" width="64" height="64">
+              <div class="member-badges">
+                {% if member.is_captain %}
+                <span class="role-badge badge-captain">Капитан команды</span>
+                {% else %}
+                <span class="role-badge">Участник</span>
+                {% endif %}
+                <span class="group-badge">Группа: {{ member.group }}</span>
+              </div>
+            </div>
+
+            <h3 class="member-name">{{ member.full_name }}</h3>
+            <p class="member-role">{{ member.role }}</p>
+            <p class="member-bio">{{ member.bio }}</p>
+
+            <ul class="tag-list" aria-label="Навыки участника {{ member.short_name }}">
+              {% for skill in member.skills %}
+              <li class="tag">{{ skill }}</li>
+              {% endfor %}
+            </ul>
+
+            <div class="member-footer">
+              <button
+                type="button"
+                class="btn-link open-member-modal"
+                data-member-id="{{ member.id }}"
+                data-member-name="{{ member.full_name }}"
+                data-member-role="{{ member.role }}"
+                data-member-group="{{ member.group }}"
+                data-member-bio="{{ member.bio }}"
+                data-member-contribution="{{ member.contribution }}"
+                data-member-skills="{{ member.skills | join(', ') }}"
+              >
+                Вклад в проект →
+              </button>
+              <a href="#contacts" class="member-contact-link">{{ member.contact_label }}</a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 3: Навыки команды -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">03 / Компетенции</span>
+          <h2 class="section-title">Навыки и технологический стек</h2>
+        </div>
+
+        <div class="skills-grid">
+          {% for cat in skills.categories %}
+          <article class="card skill-category-card">
+            <h3 class="skill-cat-title">{{ cat.title }}</h3>
+            <p class="skill-cat-subtitle">{{ cat.subtitle }}</p>
+            <div class="skill-items">
+              {% for skill in cat['items'] %}
+              <div class="skill-row">
+                <div class="skill-row-head">
+                  <span class="skill-name">{{ skill.name }}</span>
+                  <span class="skill-percent">{{ skill.level }}%</span>
+                </div>
+                <div class="skill-bar" role="progressbar" aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ skill.name }}">
+                  <div class="skill-bar-fill" style="width: {{ skill.level }}%;"></div>
+                </div>
+                <p class="skill-usage">{{ skill.usage }}</p>
+              </div>
+              {% endfor %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 4: Проекты и идеи -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">04 / Портфолио и планы</span>
+            <h2 class="section-title">Проекты и идеи команды</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Фильтр проектов по статусу">
+            <button type="button" class="filter-btn active" data-project-filter="all">Все ({{ projects.projects | length }})</button>
+            <button type="button" class="filter-btn" data-project-filter="completed">Реализованные</button>
+            <button type="button" class="filter-btn" data-project-filter="idea">Идеи для хакатона</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          {% for project in projects.projects %}
+          <article class="card project-card" data-status="{{ project.status }}">
+            <div class="project-top">
+              <span class="status-pill status-{{ project.status }}">{{ project.status_label }}</span>
+              <span class="project-period">{{ project.period }}</span>
+            </div>
+
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-summary">{{ project.summary }}</p>
+
+            <ul class="tag-list">
+              {% for tech in project.stack %}
+              <li class="tag">{{ tech }}</li>
+              {% endfor %}
+            </ul>
+
+            <div class="project-footer">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm open-project-modal"
+                data-project-title="{{ project.title }}"
+                data-project-status="{{ project.status_label }}"
+                data-project-summary="{{ project.summary }}"
+                data-project-architecture="{{ project.architecture }}"
+                data-project-highlights="{{ project.highlights | join('||') }}"
+                data-project-stack="{{ project.stack | join(', ') }}"
+              >
+                Архитектура и детали
+              </button>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 5: Контакты -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">05 / Обратная связь</span>
+          <h2 class="section-title">Контакты команды {{ team.team_name }}</h2>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="card contact-info-card">
+            <h3>{{ team.contact.role_label }}</h3>
+            <p class="contact-captain-name">{{ team.contact.captain_name }}</p>
+            <p class="contact-note">
+              Для связи с командой по вопросам участия в хакатоне «Волга.ТОП 2026», собеседования и демонстрации решения используется единый контакт капитана.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="contact-label">Email капитана:</span>
+                <div class="contact-copy-row">
+                  <a href="mailto:{{ team.contact.email }}" class="contact-value">{{ team.contact.email }}</a>
+                  <button type="button" class="copy-btn" data-copy-text="{{ team.contact.email }}">Копировать</button>
+                </div>
+              </li>
+              <li>
+                <span class="contact-label">Telegram:</span>
+                <div class="contact-copy-row">
+                  <span class="contact-value">{{ team.contact.telegram }}</span>
+                  <button type="button" class="copy-btn" data-copy-text="{{ team.contact.telegram }}">Копировать</button>
+                </div>
+              </li>
+              <li>
+                <span class="contact-label">Исходный код:</span>
+                <a href="{{ team.contact.repository_url }}" target="_blank" rel="noopener noreferrer" class="contact-value repo-link">
+                  {{ team.contact.repository_label }} ↗
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="card contact-form" id="contactForm" novalidate>
+            <h3>Написать команде</h3>
+            <p class="form-hint">Форма работает через REST API (<code>POST /api/contact</code>) с валидацией данных.</p>
+
+            <div class="form-group">
+              <label for="senderName">Ваше имя</label>
+              <input type="text" id="senderName" name="sender_name" placeholder="Например, Эксперт комиссии" required minlength="2">
+            </div>
+
+            <div class="form-group">
+              <label for="senderContact">Контакт для ответа (Email или Telegram)</label>
+              <input type="text" id="senderContact" name="sender_contact" placeholder="expert@example.ru или @username" required minlength="3">
+            </div>
+
+            <div class="form-group">
+              <label for="topic">Тема сообщения</label>
+              <input type="text" id="topic" name="topic" placeholder="Вопрос по архитектуре или демонстрации" required minlength="2">
+            </div>
+
+            <div class="form-group">
+              <label for="message">Сообщение</label>
+              <textarea id="message" name="message" rows="4" placeholder="Введите текст обращения к команде T2..." required minlength="5"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitContactBtn">Отправить сообщение</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал страницы -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="{{ team.logo_path }}" alt="Логотип {{ team.team_name }}" width="36" height="36" class="footer-logo">
+        <div>
+          <strong>Команда {{ team.team_name }}</strong>
+          <span>{{ team.hackathon }} · {{ team.city }}, {{ team.year }}</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">О команде</a>
+        <a href="#team">Участники</a>
+        <a href="#skills">Навыки</a>
+        <a href="#projects">Проекты</a>
+        <a href="{{ team.contact.repository_url }}" target="_blank" rel="noopener noreferrer">Репозиторий</a>
+        <a href="/docs" target="_blank" rel="noopener noreferrer">Swagger API</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно для деталей участника или проекта -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="modalKicker">Детали</span>
+          <h3 class="modal-title" id="modalTitle">Заголовок</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрыть окно">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
