@@ -7,10 +7,10 @@
 | ФИО | Учебная группа | Роль | Профиль GitVerse | Личный вклад |
 | --- | --- | --- | --- | --- |
 | Сальманов Ислам Илзатович | ТОП-ИТ-26 (861-ТОП863) | Капитан команды · Backend & Architecture Lead | https://gitverse.ru/IslamS | Архитектура приложения, сервер на FastAPI, Pydantic-схемы, REST API эндпоинты, координация репозитория |
-| Ибатуллин Амир Рамилевич | ТОП-ИТ-26 (861-ТОП243) | Frontend & UI Developer | https://gitverse.ru | Адаптивная верстка `index.html`, система стилей `styles.css` (360/768/1440 px), светлая/тёмная темы, интеграция логотипа T2 |
-| Полонянкин Владимир Евгеньевич | ТОП-ИТ-26 (861-ТОП863) | Fullstack & Data Integration Developer | https://gitverse.ru | Структурированные данные `data/*.json`, интерактивная фильтрация, модальные окна и Fetch API в `app.js` |
-| Дудырев Павел Станиславович | ТОП-ИТ-26 (861-ТОП863) | DevOps & Infrastructure Engineer | https://gitverse.ru | Контейнеризация (`Dockerfile`, `.dockerignore`, `docker-compose.yml`), конфигурация Nginx/HTTPS и проверка сборки |
-| Задоркин Егор Артемович | ТОП-ИТ-26 (861-ТОП863) | QA Engineer & Technical Writer | https://gitverse.ru | Тестирование адаптивности и API, аудит ссылок и форм, оформление `README.md` и сценария видеопрезентации |
+| Ибатуллин Амир Рамилевич | ТОП-ИТ-26 (861-ТОП243) | Frontend & UI Developer | https://gitverse.ru/ | Адаптивная верстка `index.html`, система стилей `styles.css` (360/768/1440 px), светлая/тёмная темы, интеграция логотипа T2 |
+| Полонянкин Владимир Евгеньевич | ТОП-ИТ-26 (861-ТОП863) | Fullstack & Data Integration Developer | https://gitverse.ru/BednyBendy | Структурированные данные `data/*.json`, интерактивная фильтрация, модальные окна и Fetch API в `app.js` |
+| Дудырев Павел Станиславович | ТОП-ИТ-26 (861-ТОП863) | DevOps & Infrastructure Engineer | https://gitverse.ru/pdudurev507 | Контейнеризация (`Dockerfile`, `.dockerignore`, `docker-compose.yml`), конфигурация Nginx/HTTPS и проверка сборки |
+| Задоркин Егор Артемович | ТОП-ИТ-26 (861-ТОП863) | QA Engineer & Technical Writer | https://gitverse.ru/egorzadork | Тестирование адаптивности и API, аудит ссылок и форм, оформление `README.md` и сценария видеопрезентации |
 
 ## 2. Реализованное решение
 
@@ -71,7 +71,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 0.0.0.0 --port 8001
 ```
 
 ### Пошаговый запуск на чистой машине (Windows PowerShell)
@@ -83,12 +83,12 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install --upgrade pip
 pip install -r requirements.txt
-uvicorn app.main:app --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 0.0.0.0 --port 8001
 ```
 
 После запуска сайт открывается в браузере по адресу:
-- Главная страница сайта-визитки: `http://localhost:8000`
-- Интерактивная документация REST API (Swagger UI): `http://localhost:8000/docs`
+- Главная страница сайта-визитки: `http://127.0.0.1:8001/`
+- Интерактивная документация REST API (Swagger UI): `http://127.0.0.1:8001/docs`
 
 ## 6. Структура репозитория
 
@@ -148,7 +148,6 @@ team-t2-volga-top-2026/
 ## 8. Демонстрация
 
 - **Видеопрезентация команды (1–3 минуты)**: `<ВСТАВЬТЕ_ССЫЛКУ_НА_ВИДЕО_RUTUBE_VK_ИЛИ_YANDEX_DISK>`
-- **Развёрнутый сайт (при наличии)**: `<ВСТАВЬТЕ_ССЫЛКУ_НА_САЙТ_ИЛИ_УКАЖИТЕ_ЛОКАЛЬНЫЙ_ЗАПУСК>`
 - **Скриншоты интерфейса**:
   - Главный экран и шапка с логотипом команды `T2` (`1440 px`);
   - Раздел «Участники команды» с фильтрацией и карточками 5 участников;
@@ -166,14 +165,7 @@ team-t2-volga-top-2026/
 docker compose up --build -d
 ```
 
-**Альтернативный запуск напрямую через Docker:**
-
-```bash
-docker build -t team-t2-site .
-docker run -d --name team-t2-container -p 8000:8000 team-t2-site
-```
-
-После запуска контейнер доступен в браузере по адресу `http://localhost:8000`. Для остановки контейнера выполните `docker compose down`.
+После запуска контейнер доступен в браузере по адресу `http://127.0.0.1:8001/`. Для остановки контейнера выполните `docker compose down`.
 
 ### 9.2. Развёртывание и HTTPS
 
